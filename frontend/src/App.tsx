@@ -8,11 +8,12 @@ import './App.css'
 function App() {
   
   const [currentPage, setCurrentPage] = useState("Dashboard")
+  const [selectedObject,setSelectedObject] = useState("")
 
   const switchPage = () =>{
     switch (currentPage){
       case "Dashboard":
-        return (<Dashboard/>)
+        return (<Dashboard setCurrentPage={setCurrentPage} />)
       
       case "Character":
         return (<Character/>)

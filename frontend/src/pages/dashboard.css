@@ -10,11 +10,3 @@
     border-style: inset;
 }
 
-.dashboardSections div{
-    background-color: ivory;
-    padding: 10px;
-    margin-bottom: 10px;
-    
-    border-style: groove;
-    border-color: black;
-}

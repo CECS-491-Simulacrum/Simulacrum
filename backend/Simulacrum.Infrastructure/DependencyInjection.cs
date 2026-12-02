@@ -1,4 +1,5 @@
 using Simulacrum.Application.Interfaces;
+using Simulacrum.Infrastructure.Auth;
 using Simulacrum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -39,8 +40,12 @@ public static class DependencyInjection
         services.AddSupabase(supabaseUrl, supabaseKey, options =>
         {
             options.AutoConnectRealtime = false; // Switching to false, we don't need to connect unless asked
+            options.AutoRefreshToken = false; // Without this, the server will start a refresh timer to clear user's tokens after x time has passed
             options.PostgrestRetry = new RetryOptions { MaxRetries = 3 };
         });
+        
+        // When a class requests authentication, the controller can respond with a SupabaseAuthService
+        services.AddScoped<IAuthService, SupabaseAuthService>();
 
         return services;
     }

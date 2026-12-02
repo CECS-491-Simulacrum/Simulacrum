@@ -1,0 +1,49 @@
+.objectHeader {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.objectImage {
+    width: 200px;
+    height: 200px;
+    border: 2px solid;
+    flex-shrink: 0;
+}
+
+.objectInfo h1{
+    margin: 0;
+}
+.objectInfo h2{
+    margin: 0;
+}
+.objectInfo p{
+    margin: 0;
+}
+
+.objectDescription{
+    margin-top: 10px;
+    padding: 5px;
+}
+
+.objectDescription h2{
+    margin-bottom: 10px;
+}
+
+.objectDescription p{
+    margin-top: 0px;
+}
+
+.backButton {
+    background-color: #d2be9b;
+    color: black;
+    border: 2px solid black;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    padding: 10px;
+}
+
+.backButton:hover{
+    background-color: #e8d9be
+}

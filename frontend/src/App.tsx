@@ -1,10 +1,11 @@
 import { TopBar } from './components/TopBar'
 import { Sidebar } from './components/Sidebar'
 import { useState } from 'react'
-import { Dashboard } from './pages/dashboard'
-import { Character } from './pages/character'
+import { Dashboard } from './pages/Dashboard'
+import { Character } from './pages/Character'
 import { ObjectPage } from './pages/ObjectPage'
 import type { SelectedObject } from './types/SelectedObject'
+import { CreateObject } from './pages/CreateObject'
 import './App.css'
 
 
@@ -28,6 +29,9 @@ function App() {
       
       case "Object":
         return (<ObjectPage selectedObject={selectedObject} setCurrentPage={setCurrentPage} />)
+
+      case "CreateObject":
+        return (<CreateObject />)
 
       default:
         return <h1>Page not found</h1>

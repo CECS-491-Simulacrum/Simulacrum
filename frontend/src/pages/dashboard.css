@@ -12,3 +12,19 @@
     
 }
 
+.dashboardHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboardHeader button{
+    background-color: #d2be9b;
+    border: 2px solid black;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    padding: 10px;
+}
+.dashboardHeader button:hover{
+    background-color: #e8d9be
+}

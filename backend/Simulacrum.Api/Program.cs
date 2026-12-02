@@ -15,8 +15,6 @@
 
 using Simulacrum.Application;
 using Simulacrum.Infrastructure;
-using Supabase.Core.Http;
-using Supabase.Extensions.DependencyInjection;
 
 DotNetEnv.Env.Load(); // Loading variables from .env
 
@@ -25,20 +23,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddSupabase(
-    supabaseUrl: builder.Configuration["SUPABASE_URL"]!,
-    supabaseKey: builder.Configuration["SUPABASE_KEY"]!,
-    configureOptions: options =>
-    {
-        options.AutoConnectRealtime = true;
-        options.PostgrestRetry = new RetryOptions { MaxRetries = 3 };
-    });
-
-var connectionString = builder.Configuration.GetConnectionString("SimulacrumDatabase")
-    ?? throw new InvalidOperationException("Connection string 'SimulacrumDatabase' not found.");
 
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 

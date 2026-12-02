@@ -1,9 +1,14 @@
 using Simulacrum.Application.Interfaces;
 using Simulacrum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Simulacrum.Infrastructure.Persistence;
 using Microsoft.Extensions.Options;
+
+// Supabase connection libraries
+using Supabase.Core.Http;
+using Supabase.Extensions.DependencyInjection;
 
 namespace Simulacrum.Infrastructure;
 
@@ -14,15 +19,28 @@ public static class DependencyInjection
      * EF Core General Guide: https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/
      * Npgsql provider-specific ASP.NET Core DI instructions: https://www.npgsql.org/efcore/?tabs=aspnet
      */
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<ApplicationDbContext>(options =>
-        {
-            options.UseNpgsql(connectionString);
-        });
-
+        // Verifying DB connection string exists in configuration
+        var connectionString = configuration.GetConnectionString("SimulacrumDatabase") 
+                               ?? throw new InvalidOperationException("Connection string 'SimulacrumDatabase' not found.");
+        
+        // Verifying Both Supabase Env entries exist
+        var supabaseUrl = configuration["SUPABASE_URL"]
+                          ?? throw new InvalidOperationException("SUPABASE_URL not found");
+        var supabaseKey = configuration["SUPABASE_KEY"] 
+                          ?? throw new InvalidOperationException("SUPABASE_KEY not found");
+        
+        services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(connectionString));
         // when class requests IApplicationDbContext, ASP.NET Core will give ApplicationDbContext instance
         services.AddScoped<IApplicationDbContext>(provider => provider.GetRequiredService<ApplicationDbContext>());
+         
+        // Supabase client connection setup
+        services.AddSupabase(supabaseUrl, supabaseKey, options =>
+        {
+            options.AutoConnectRealtime = false; // Switching to false, we don't need to connect unless asked
+            options.PostgrestRetry = new RetryOptions { MaxRetries = 3 };
+        });
 
         return services;
     }

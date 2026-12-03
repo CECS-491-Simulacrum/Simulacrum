@@ -59,21 +59,24 @@ public class ObjectController : ControllerBase
         return Ok(response);
         
     }
-
-    /*
-    // UPDATE Command
-    [HttpPut("{id}")]
-    public async Task<IActionResult<ObjectDto>> PutObject(Guid id, [FromBody] ObjectDto value)
-    {
-        
-    }
-
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> DeleteObject(Guid id)
-    {
-        
-    }
     
-    */
+    // UPDATE
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> PutObject(Guid id, string? name, string? message)
+    {
+        var knowledgeObject = await _service.UpdateObjectAsync(id, name, message);
+        
+        if (knowledgeObject is null) return NotFound();
+        
+        return Ok(knowledgeObject);
+    }
+
+    //[HttpDelete("{id}")]
+    //public async Task<IActionResult> DeleteObject(Guid id)
+    //{
+        
+    //}
+    
+    
 
 }

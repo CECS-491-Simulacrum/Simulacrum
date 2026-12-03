@@ -39,23 +39,29 @@ public class ObjectService
     {
         var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
 
-        if (knowledgeObject == null) return null;
-        
-        return knowledgeObject;
+        return knowledgeObject ?? null;
     }
 
     public async Task<KnowledgeObject>? RetrieveObjectByNameAsync(string name)   // using 'name'
     {
         var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Name == name);
         
-        if (knowledgeObject == null) return null;
-        
-        return knowledgeObject;
+        return knowledgeObject ?? null;
     }
     
     // update a specific knowledgeobject (if it exists)
-    //public async Task<KnowledgeObject> UpdateObjectAsync()
-    //{
+    public async Task<KnowledgeObject>? UpdateObjectAsync(Guid id, string? name, string? message)
+    {
+        var knowledgeObjectToUpdate = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
         
-    //}
+        // Ensuring the object exists in the database
+        if (knowledgeObjectToUpdate is null) return null;
+        
+        // if not null, update the object's information with the input value
+        if (name is not null && name != knowledgeObjectToUpdate.Name) knowledgeObjectToUpdate.Name = name;
+        if (message is not null && message != knowledgeObjectToUpdate.Message) knowledgeObjectToUpdate.Message = message;
+        
+        await _dbcontext.SaveChangesAsync();
+        return knowledgeObjectToUpdate;
+    }
 }

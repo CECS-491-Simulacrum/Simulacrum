@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Simulacrum.Application.Interfaces;
 using Simulacrum.Application.DTOs;
 using Simulacrum.Domain.Entities;
@@ -24,5 +25,14 @@ public class ObjectService
         await _dbcontext.SaveChangesAsync(); // persist added changes
 
         return knowledgeObject;
+    }
+    
+    // retrieve all knowledgeobjects from database
+    public async Task<List<KnowledgeObject>> RetrieveObjectsAsync()
+    {
+        // 
+        var allObjects = await _dbcontext.KnowledgeObjects.ToListAsync();
+        
+        return allObjects;
     }
 }

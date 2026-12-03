@@ -13,6 +13,21 @@ public class ObjectController : ControllerBase
 
     public ObjectController(ObjectService service) => _service = service;
     
+    // GET commands
+    [HttpGet]
+    public async Task<IActionResult> GetObjects()           // return all objects
+    {
+        var objects = await _service.RetrieveObjectsAsync();
+
+        return Ok(objects);
+    }
+
+    //[HttpGet("{id}")]
+    //public async Task<IActionResult> GetObject(Guid id)     // returning specific object with id
+    //{
+        
+    //}
+    
     [HttpPost]
     public async Task<ActionResult<ObjectDto>> PostObject(CreateObjectDto request)
     {
@@ -30,5 +45,20 @@ public class ObjectController : ControllerBase
         return Ok(response);
         
     }
+
+    /*
+    [HttpPut("{id}")]
+    public async Task<IActionResult<ObjectDto>> PutObject(Guid id)
+    {
+        
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteObject(Guid id)
+    {
+        
+    }
+    
+    */
 
 }

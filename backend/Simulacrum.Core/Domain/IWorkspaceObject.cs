@@ -1,5 +1,6 @@
 namespace Simulacrum.Domain.Common;
 
+// WIP, no implementations yet
 public interface IWorkspaceObject
 {
     public Guid Id { get; init; }

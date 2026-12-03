@@ -13,7 +13,7 @@ public class ObjectController : ControllerBase
 
     public ObjectController(ObjectService service) => _service = service;
     
-    // GET commands
+    // GET
     [HttpGet]
     public async Task<IActionResult> GetObjects()                   // return all objects
     {
@@ -42,6 +42,7 @@ public class ObjectController : ControllerBase
         return Ok(knowledgeObject);
     }
     
+    // POST
     [HttpPost]
     public async Task<ActionResult<ObjectDto>> PostObject(CreateObjectDto request)
     {
@@ -71,11 +72,16 @@ public class ObjectController : ControllerBase
         return Ok(knowledgeObject);
     }
 
-    //[HttpDelete("{id}")]
-    //public async Task<IActionResult> DeleteObject(Guid id)
-    //{
+    // DELETE
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteObject(Guid id)
+    {
+        var objectDeletion = await _service.DeleteObjectAsync(id);
         
-    //}
+        if (objectDeletion == -1) return NotFound();
+        if (objectDeletion > 0) return Ok();
+        return NoContent();
+    }
     
     
 

@@ -64,4 +64,18 @@ public class ObjectService
         await _dbcontext.SaveChangesAsync();
         return knowledgeObjectToUpdate;
     }
+    
+    // delete a specific knowledgeobject based on its id (if it exists)
+    public async Task<int> DeleteObjectAsync(Guid id)
+    {
+        var knowledgeObjectToDelete = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
+        
+        // Ensuring it exists before attempting to delete
+        if (knowledgeObjectToDelete is null) return -1;
+        
+        // it exists, therefore we can safely remove it
+        _dbcontext.KnowledgeObjects.Remove(knowledgeObjectToDelete);
+        
+        return await _dbcontext.SaveChangesAsync();
+    }
 }

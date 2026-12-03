@@ -3,6 +3,7 @@
     flex-direction: row;
     align-items: flex-start;
     gap: 30px;
+    
 }
 
 .objectImage {
@@ -41,7 +42,9 @@
     border: 2px solid black;
     cursor: pointer;
     transition: background-color 0.3s;
-    padding: 10px;
+    
+    border-radius: 8px;
+    padding: 6px 8px;
 }
 
 .backButton:hover{

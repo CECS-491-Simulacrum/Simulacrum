@@ -28,13 +28,15 @@
 .formButtons{
     display: flex;
     gap: 10px;
+    
 }
 .formButtons button{
     background-color: #d2be9b;
     border: 2px solid black;
     cursor: pointer;
     transition: background-color 0.3s;
-    padding: 10px;
+    border-radius: 8px;
+    padding: 6px 8px;
 }
 .formButton:hover{
     background-color: #e8d9be

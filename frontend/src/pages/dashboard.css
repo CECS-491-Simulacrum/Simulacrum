@@ -23,7 +23,10 @@
     border: 2px solid black;
     cursor: pointer;
     transition: background-color 0.3s;
-    padding: 10px;
+    
+    border-radius: 8px;
+    padding: 6px 8px;
+    
 }
 .dashboardHeader button:hover{
     background-color: #e8d9be

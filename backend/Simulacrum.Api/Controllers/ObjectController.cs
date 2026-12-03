@@ -15,18 +15,32 @@ public class ObjectController : ControllerBase
     
     // GET commands
     [HttpGet]
-    public async Task<IActionResult> GetObjects()           // return all objects
+    public async Task<IActionResult> GetObjects()                   // return all objects
     {
         var objects = await _service.RetrieveObjectsAsync();
 
         return Ok(objects);
     }
 
-    //[HttpGet("{id}")]
-    //public async Task<IActionResult> GetObject(Guid id)     // returning specific object with id
-    //{
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetObjectById(Guid id)         // returning specific object with id
+    {
+        var knowledgeObject = await _service.RetrieveObjectByIdAsync(id);
         
-    //}
+        if (knowledgeObject is null) return NotFound();
+
+        return Ok(knowledgeObject);
+    }
+
+    [HttpGet("{name}")]
+    public async Task<IActionResult> GetObjectByName(string name)   // returning specific object with name
+    {
+        var knowledgeObject = await _service.RetrieveObjectByNameAsync(name);
+        
+        if (knowledgeObject is null) return NotFound();
+        
+        return Ok(knowledgeObject);
+    }
     
     [HttpPost]
     public async Task<ActionResult<ObjectDto>> PostObject(CreateObjectDto request)
@@ -47,8 +61,9 @@ public class ObjectController : ControllerBase
     }
 
     /*
+    // UPDATE Command
     [HttpPut("{id}")]
-    public async Task<IActionResult<ObjectDto>> PutObject(Guid id)
+    public async Task<IActionResult<ObjectDto>> PutObject(Guid id, [FromBody] ObjectDto value)
     {
         
     }

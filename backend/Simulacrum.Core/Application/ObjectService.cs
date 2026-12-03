@@ -27,12 +27,35 @@ public class ObjectService
         return knowledgeObject;
     }
     
-    // retrieve all knowledgeobjects from database
-    public async Task<List<KnowledgeObject>> RetrieveObjectsAsync()
+    // retrieve knowledgeObject(s) from database
+    public async Task<List<KnowledgeObject>> RetrieveObjectsAsync()         // returning list of all
     {
-        // 
         var allObjects = await _dbcontext.KnowledgeObjects.ToListAsync();
         
         return allObjects;
     }
+    
+    public async Task<KnowledgeObject>? RetrieveObjectByIdAsync(Guid id)       // using 'id'
+    {
+        var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
+
+        if (knowledgeObject == null) return null;
+        
+        return knowledgeObject;
+    }
+
+    public async Task<KnowledgeObject>? RetrieveObjectByNameAsync(string name)   // using 'name'
+    {
+        var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Name == name);
+        
+        if (knowledgeObject == null) return null;
+        
+        return knowledgeObject;
+    }
+    
+    // update a specific knowledgeobject (if it exists)
+    //public async Task<KnowledgeObject> UpdateObjectAsync()
+    //{
+        
+    //}
 }

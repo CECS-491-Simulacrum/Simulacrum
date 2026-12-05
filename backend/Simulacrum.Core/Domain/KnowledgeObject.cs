@@ -7,7 +7,11 @@ public class KnowledgeObject
     public Guid Id { get; init; } = Guid.NewGuid();
     public string? Title { get; set; }
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
-    public required ObjectType Type {get; set; }
+    public ObjectType Type {get; private set; }
+
+    // Property values are stored per-object, so an instance should manage these values. 
+    // Property<PropertyDefinition.Id, value>
+    private readonly Dictionary<Guid, string> _propertyValues = new();
 
     // Store dynamic JSON content, consider using different type (JsonNodes?)
     private string? _textContent; 
@@ -22,5 +26,20 @@ public class KnowledgeObject
         }
 
     }
+    public KnowledgeObject(ObjectType type)
+    {
+        if (type is null)
+        {
+            throw new ArgumentNullException(
+                nameof(type),
+                "A knowledge object must belong to an object type");
+        }
+        
+        Type = type;
+    }
+
+    // Change Object Type
+
+    // Add Tag (new Object Type)
 
 }

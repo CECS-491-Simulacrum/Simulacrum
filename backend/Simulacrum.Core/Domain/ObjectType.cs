@@ -43,17 +43,6 @@ public class ObjectType
 
     
 }
-
-/*
-Characters,
-    Locations,
-    Items,
-    Creatures,
-    Lore,
-    Organization,
-    Culture,
-    Systems
-    */
     
 
 

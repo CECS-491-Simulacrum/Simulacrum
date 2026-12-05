@@ -42,11 +42,20 @@ public class ObjectTypeConfiguration
 
         var definitions = propertyDefinitions.ToArray();
 
-        // Property definitions should be unique in a list.
+        // Property definitions must be unique and not have duplicate names within an object type.
         if (definitions.Select(p => p.Id).Distinct().Count() != definitions.Length)
         {
             throw new ArgumentException(
                 "The same instance of a property definition cannot appear in a config more than once.",
+                nameof(propertyDefinitions));
+        }
+
+        if (definitions.Select(p => p.Name)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Count() != definitions.Length)
+        {
+            throw new ArgumentException(
+                "Property names must be unique within an object type.",
                 nameof(propertyDefinitions));
         }
 

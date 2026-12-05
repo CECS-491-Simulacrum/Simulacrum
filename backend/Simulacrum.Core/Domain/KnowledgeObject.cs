@@ -26,7 +26,7 @@ public class KnowledgeObject
         }
 
     }
-    public KnowledgeObject(ObjectType type)
+    public KnowledgeObject(ObjectType type, string? title)
     {
         if (type is null)
         {
@@ -36,6 +36,7 @@ public class KnowledgeObject
         }
         
         Type = type;
+        Title = title;
     }
 
     // Change Object Type

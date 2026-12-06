@@ -75,7 +75,27 @@ public class SupabaseAuthService : IAuthService
             throw Translate(ex);
         }
     }
-    
+
+    public async Task SignOutAsync(string accessToken, string refreshToken)
+    {
+        try
+        {
+            // The SDK can only sign out the client's current session, so load the user's session first
+            await _auth.SetSession(accessToken, refreshToken);
+
+            // Once we've retrieved the session, execute SignOut
+            await _auth.SignOut(SignOutScope.Local);
+        }
+        catch (GotrueException ex) when (ex.StatusCode is 400 or 401 or 404)
+        {
+            // Session must've already ended or the token is no longer valid: the user has been logged out either way
+        }
+        catch (GotrueException ex)
+        {
+            throw Translate(ex);
+        }
+    }
+
     // Supabase User/Session converter for our DTO, Encapsulates all supabase operations in our Infrastructure
     public static AuthResponseDto ToDto(User? user, Session? session)
     {

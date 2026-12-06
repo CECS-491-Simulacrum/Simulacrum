@@ -56,13 +56,13 @@ public class SupabaseAuthService : IAuthService
             // On success the client's CurrentSession holds the new access + refresh tokens.
             await _auth.RefreshToken(accessToken, refreshToken);
             // Exchanges a refresh token for a new session token (Meaning, a new access AND refresh token)
-            var session = await _auth.SignIn(SignInType.RefreshToken, refreshToken);
+            var session = _auth.CurrentSession;
             
             // Check in case the refresh response didn't include the user
             var user = session?.User ??
                        (session?.AccessToken is null ? null : await _auth.GetUser(session.AccessToken));
             
-            return ToDto(session?.User, session);
+            return ToDto(user, session);
         }
         catch(GotrueException ex) when (ex.StatusCode is 400 or 401)
         {

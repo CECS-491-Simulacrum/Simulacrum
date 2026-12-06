@@ -5,7 +5,8 @@ namespace Simulacrum.Domain.Entities;
 public class KnowledgeObject
 {
     public Guid Id { get; init; } = Guid.NewGuid();
-    public string? Title { get; set; }
+    public Guid WorkspaceId { get; private set; }
+    public string? Title { get; private set; }
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
     public ObjectType Type {get; private set; }
 
@@ -36,6 +37,7 @@ public class KnowledgeObject
         }
         
         Type = type;
+        WorkspaceId = type.WorkspaceId;
         Title = title;
     }
 

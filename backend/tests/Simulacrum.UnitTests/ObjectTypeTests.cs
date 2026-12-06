@@ -17,7 +17,9 @@ public class ObjectTypeTests
 
         var customConfiguration = new ObjectTypeConfiguration(PropertyDefinitions, PageLayout.Standard);
 
-        var EventObjectType = new ObjectType("Event", customConfiguration);
+        var testWorkspace = new Workspace();
+
+        var EventObjectType = new ObjectType(testWorkspace.Id, "Event", customConfiguration);
 
         // Add duplicate property instance
         Assert.Throws<ArgumentException>(() =>
@@ -36,11 +38,34 @@ public class ObjectTypeTests
 
         var customConfiguration = new ObjectTypeConfiguration(PropertyDefinitions, PageLayout.Standard);
 
-        var EventObjectType = new ObjectType("Event", customConfiguration);
+        var testWorkspace = new Workspace();
+
+        var EventObjectType = new ObjectType(testWorkspace.Id, "Event", customConfiguration);
 
         // Add an already existing property name to a configuration
         Assert.Throws<ArgumentException>(() =>
             EventObjectType.AddProperty(new PropertyDefinition(PropertyType.Text, duplicatePropertyName)));
+    }
+
+    [Fact]
+    public void RejectEmptyWorkspaceId()
+    {
+        var customConfiguration = new ObjectTypeConfiguration([], PageLayout.Standard);
+
+        Assert.Throws<ArgumentException>(() =>
+            new ObjectType(Guid.Empty, "Event", customConfiguration));
+    }
+
+    [Fact]
+    public void StoreWorkspaceId()
+    {
+        var workspace = new Workspace();
+
+        var customConfiguration = new ObjectTypeConfiguration([], PageLayout.Standard);
+
+        var testType = new ObjectType(workspace.Id, "TestType", customConfiguration);
+
+        Assert.Equal(workspace.Id, testType.WorkspaceId);
     }
 
 

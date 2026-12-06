@@ -17,19 +17,24 @@ namespace Simulacrum.Domain.Entities;
 public class ObjectType
 {
     public Guid Id { get; init; } = Guid.NewGuid();
+    public Guid WorkspaceId { get; private set; }
     public string Name { get; private set; }
     public ObjectTypeConfiguration Configuration { get; private set; }
 
     /// <summary>
     /// Create an object type with a non-blank name and configuration.
     /// </summary>
-    public ObjectType(string name, ObjectTypeConfiguration configuration)
+    public ObjectType(Guid workspaceId, string name, ObjectTypeConfiguration configuration)
     {
+        if (workspaceId == Guid.Empty)
+            throw new ArgumentException("A workspace ID is required", nameof(workspaceId));
+
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("A type name is required.", nameof(name));
             
         ArgumentNullException.ThrowIfNull(configuration);
 
+        WorkspaceId = workspaceId;
         Name = name.Trim();
         Configuration = configuration;
     }

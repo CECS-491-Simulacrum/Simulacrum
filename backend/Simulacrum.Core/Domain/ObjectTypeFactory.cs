@@ -9,7 +9,7 @@ namespace Simulacrum.Domain.Entities;
 
 public static class ObjectTypeFactory
 {
-    public static ObjectType CreateLocation()
+    public static ObjectType CreateLocation(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -20,11 +20,11 @@ public static class ObjectTypeFactory
         
         var locationConfiguration = new ObjectTypeConfiguration(
             properties, PageLayout.Magazine, "Locations");
-            
-        return new ObjectType("Location", locationConfiguration);
+
+        return new ObjectType(workspaceId, "Location", locationConfiguration);
     }
 
-    public static ObjectType CreateItem()
+    public static ObjectType CreateItem(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -36,10 +36,10 @@ public static class ObjectTypeFactory
         var Configuration = new ObjectTypeConfiguration(
             properties, PageLayout.Magazine, "Items");
             
-        return new ObjectType("Item", Configuration);
+        return new ObjectType(workspaceId, "Item", Configuration);
     }
 
-    public static ObjectType CreateCreatures()
+    public static ObjectType CreateCreatures(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -51,10 +51,10 @@ public static class ObjectTypeFactory
         var Configuration = new ObjectTypeConfiguration(
             properties, PageLayout.Magazine, "Creatures");
             
-        return new ObjectType("Creature", Configuration);
+        return new ObjectType(workspaceId, "Creature", Configuration);
     }
 
-    public static ObjectType CreateLore()
+    public static ObjectType CreateLore(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -66,10 +66,10 @@ public static class ObjectTypeFactory
         var Configuration = new ObjectTypeConfiguration(
             properties, PageLayout.Standard);
             
-        return new ObjectType("Lore", Configuration);
+        return new ObjectType(workspaceId, "Lore", Configuration);
     }
 
-    public static ObjectType CreateOrganization()
+    public static ObjectType CreateOrganization(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -82,10 +82,10 @@ public static class ObjectTypeFactory
         var Configuration = new ObjectTypeConfiguration(
             properties, PageLayout.Standard, "Organizations");
             
-        return new ObjectType("Organization", Configuration);
+        return new ObjectType(workspaceId, "Organization", Configuration);
     }
 
-    public static ObjectType CreateCulture()
+    public static ObjectType CreateCulture(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -98,10 +98,10 @@ public static class ObjectTypeFactory
         var Configuration = new ObjectTypeConfiguration(
             properties, PageLayout.Standard);
             
-        return new ObjectType("Culture", Configuration);
+        return new ObjectType(workspaceId, "Culture", Configuration);
     }
 
-    public static ObjectType CreateSystems()
+    public static ObjectType CreateSystems(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>
         {
@@ -113,7 +113,7 @@ public static class ObjectTypeFactory
         var Configuration = new ObjectTypeConfiguration(
             properties, PageLayout.Standard, "Systems");
             
-        return new ObjectType("System", Configuration);
+        return new ObjectType(workspaceId, "System", Configuration);
     }
     
 }

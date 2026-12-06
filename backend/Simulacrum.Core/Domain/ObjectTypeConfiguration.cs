@@ -114,4 +114,23 @@ public class ObjectTypeConfiguration
         _propertyDefinitions.Add(property);
 
     }
+
+    internal void DeleteProperty(Guid propertyId)
+    {
+        if (propertyId == Guid.Empty)
+            throw new ArgumentException("Property Id doesn't hold a reference",
+                nameof(propertyId));
+
+        var propertyToDelete = _propertyDefinitions.SingleOrDefault(p => p.Id == propertyId);
+
+        if (propertyToDelete == null)
+            throw new ArgumentException("This property doesn't exist in this configuration",
+                nameof(propertyId));
+
+        if (!propertyToDelete.CanDelete)
+            throw new ArgumentException("System properties cannot be deleted.",
+                nameof(propertyId));
+
+        _propertyDefinitions.Remove(propertyToDelete);
+    }
 }

@@ -6,8 +6,6 @@ public class KnowledgeObject
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public Guid WorkspaceId { get; private set; }
-    public string? Title { get; private set; }
-    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
     public ObjectType Type {get; private set; }
 
     // Property values are stored per-object, so an instance should manage these values. 
@@ -38,11 +36,6 @@ public class KnowledgeObject
         
         Type = type;
         WorkspaceId = type.WorkspaceId;
-        Title = title;
     }
-
-    // Change Object Type
-
-    // Add Tag (new Object Type)
 
 }

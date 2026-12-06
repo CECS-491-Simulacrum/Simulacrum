@@ -1,24 +1,29 @@
 namespace Simulacrum.Domain.Entities;
 
-/** 
- * A property definition also has their own individual configuration, which   
- * is why it has a separate class to represent its own schema. 
- * 
- * Right now, we support text-only properties to be defined.
- * Ex. "Text" type with the following name ("Description")
- * 
- * Current policy:
- *  Property names cannot be blank
- */
-
 public enum PropertyType
 {
-    Text
+    Text,
+    File,
+    Date // public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
 }
 
+public enum PropertyRole
+{
+    System,
+    Custom
+}
+
+/// <summary>
+/// A property definition is a separate class to represent its own schema
+/// or configuration. Property names cannot be blank.
+/// </summary>
 public class PropertyDefinition
 {
     public Guid Id { get; init; } = Guid.NewGuid();
+    public PropertyRole Role { get; }
+    public bool IsSystem => Role != PropertyRole.Custom;
+    public bool CanDelete => !IsSystem;
+    public bool CanRename => !IsSystem;
     private string _name = "";
     public string Name 
     { 
@@ -45,14 +50,19 @@ public class PropertyDefinition
     /// <param name="name">Pass in a name that you want the property to be called</param>
     /// <exception cref="ArgumentException">A property needs a name to be associated with.</exception>
     public PropertyDefinition(PropertyType type, string name)
+        : this(type, PropertyRole.Custom, name) {}
+
+    public PropertyDefinition(PropertyType type, PropertyRole role, string name)
     {
         Type = type;
+        Role = role;
         Name = name;
     }
 
     internal void Rename(string name)
     {
+        if (!CanRename)
+            throw new ArgumentException("This system property can't be renamed.");
         Name = name;
     }
-    
 }

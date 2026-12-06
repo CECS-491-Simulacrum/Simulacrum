@@ -49,6 +49,11 @@ public class ObjectType
         Configuration.AddProperty(property);
     }
 
+    public void DeleteProperty(Guid propertyId)
+    {
+        Configuration.DeleteProperty(propertyId);
+    }
+
     
 }
     

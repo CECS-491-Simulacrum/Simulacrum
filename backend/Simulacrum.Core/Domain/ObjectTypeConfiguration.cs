@@ -3,26 +3,27 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace Simulacrum.Domain.Entities;
 
-/** This class defines the schema of an object type's allowed configurations.
- * Whether it is a pre-defined or custom type, all configurations will
- * all follow the same underlying structure. An instance of this class
- * refers to a specific configuration.
- * 
- * An ObjectType owns a configuration, unique configs are identified
- * by their corresponding ObjectType, so that's why the ID aren't supplied per config.
- * 
- * An object type can the following configurations for now:
- *  - Properties (each must have unique name and ID)
- *  - Default page layout (selection of any of the pre-defined types)
- *  - Plural Name (can be null if not entered)
- */
-
 public enum PageLayout
 {
     Magazine,
     Standard
 }
 
+/// <summary>
+/// This class defines an object type's allowed configurations.
+/// Whether it is a pre-defined or custom type, all configurations will
+/// all follow the same underlying structure. An instance of this class
+/// refers to a specific configuration.
+/// 
+/// This class's identity belongs to ObjectType (its aggregate).
+/// In other words, an Object Type owns its configuration.
+/// In the database, this should mean that a config should share ObjectType's PK (Id)
+/// 
+/// An object type can the following configurations for now:
+/// - Properties (each must have unique name and ID)
+/// - Default page layout (selection of any of the pre-defined types)
+/// - Plural Name (can be null if not entered)
+/// </summary>
 public class ObjectTypeConfiguration
 {
     private readonly List<PropertyDefinition> _propertyDefinitions = [];

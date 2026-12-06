@@ -1,16 +1,23 @@
 ﻿using Simulacrum.Domain.Common;
+using System.Collections.ObjectModel;
 
 namespace Simulacrum.Domain.Entities;
 
+/// <summary>
+/// KnowledgeObject references the Workspace it's in from the ObjectType it belongs to. 
+/// </summary>
 public class KnowledgeObject
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public Guid WorkspaceId { get; private set; }
     public ObjectType Type {get; private set; }
 
-    // Property values are stored per-object, so an instance should manage these values. 
-    // Property<PropertyDefinition.Id, value>
-    private readonly Dictionary<Guid, string> _propertyValues = new();
+    // Property values are stored per-object, so an instance should manage their own values. 
+    // Property<PropertyDefinition.Id, PropertyValue>
+    private readonly Dictionary<Guid, PropertyValue> _propertyValues = new();
+
+    // read-only wrapper around existing dictionary for outside code to read entries
+    public IReadOnlyDictionary<Guid, PropertyValue> PropertyValues { get; }
 
     // Store dynamic JSON content, consider using different type (JsonNodes?)
     private string? _textContent; 
@@ -25,7 +32,8 @@ public class KnowledgeObject
         }
 
     }
-    public KnowledgeObject(ObjectType type, string? title)
+    
+    public KnowledgeObject(ObjectType type)
     {
         if (type is null)
         {
@@ -36,6 +44,39 @@ public class KnowledgeObject
         
         Type = type;
         WorkspaceId = type.WorkspaceId;
+
+        PropertyValues = new ReadOnlyDictionary<Guid, PropertyValue>(_propertyValues);
+    }
+
+    /// <summary>
+    /// Update an object's property to have a value, or an updated value.
+    /// </summary>
+    public void SetPropertyValue(Guid propertyId, PropertyValue propertyValue)
+    {
+        ArgumentNullException.ThrowIfNull(propertyValue);
+
+        var PropertyDefinition = Type.Configuration.PropertyDefinitions
+            .SingleOrDefault(p => p.Id == propertyId);
+
+        if (PropertyDefinition == null)
+            throw new ArgumentException("The property doesn't exist for this object's type",
+                nameof(propertyId));
+
+        // Check if property value has the correct type
+        bool isValid = PropertyDefinition.Type switch
+        {
+            PropertyType.Text => propertyValue is TextValue,
+            PropertyType.File => propertyValue is FileValue,
+            _ => false
+        };
+
+        if (!isValid)
+        {
+            throw new ArgumentException("Value does not match the property",
+                nameof(propertyValue));
+        }
+
+        _propertyValues[propertyId] = propertyValue;
     }
 
 }

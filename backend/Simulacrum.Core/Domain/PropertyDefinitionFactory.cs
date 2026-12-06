@@ -1,12 +1,8 @@
 namespace Simulacrum.Domain.Entities;
 
-/**
- * Make pre-defined Object Types here. Some will be inside
- * the workspace by default.
- * Factory methods are each defined explicitly per type since
- * configuration options will vary or change in the future.
- */
-
+/// <summary>
+/// Create pre-defined properties.
+/// </summary>
 public static class PropertyDefinitionFactory
 {
     public static PropertyDefinition CreateTitleProperty()

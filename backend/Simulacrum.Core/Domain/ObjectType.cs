@@ -1,19 +1,10 @@
 namespace Simulacrum.Domain.Entities;
 
-/** Aggregate root
- * An individual object type has a name and owns an associated configuration.
- * It is responsible for controlling consistency in any changes of the following configs:
- *  - ObjectTypeConfiguration
- *  - PropertyDefinition
- * 
- * An object Type can do the following:
- *  - Edit Configuration
- *  - Delete Type
- *  - Make a pre-defined type
- *  - Make a custom type (configurations will have be initialized)
- * 
- */
-
+/// <summary>
+/// An Object Type is an aggregate root. Meaning it is responsible for controlling
+/// and managing operations for its own configuration. Any changes to the configuration
+/// goes here, including changes to PropertyDefinitions (owned by ObjectTypeConfiguration).
+/// </summary>
 public class ObjectType
 {
     public Guid Id { get; init; } = Guid.NewGuid();

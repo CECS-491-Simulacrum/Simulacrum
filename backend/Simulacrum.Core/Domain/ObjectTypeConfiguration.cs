@@ -1,3 +1,6 @@
+using System.Security.Cryptography.X509Certificates;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
 namespace Simulacrum.Domain.Entities;
 
 /** This class defines the schema of an object type's allowed configurations.
@@ -9,7 +12,7 @@ namespace Simulacrum.Domain.Entities;
  * by their corresponding ObjectType, so that's why the ID aren't supplied per config.
  * 
  * An object type can the following configurations for now:
- *  - Properties (pre-defined types)
+ *  - Properties (each must have unique name and ID)
  *  - Default page layout (selection of any of the pre-defined types)
  *  - Plural Name (can be null if not entered)
  */
@@ -22,16 +25,17 @@ public enum PageLayout
 
 public class ObjectTypeConfiguration
 {
-    public IReadOnlyCollection<PropertyDefinition> PropertyDefinitions { get; private set;} = [];
+    private readonly List<PropertyDefinition> _propertyDefinitions = [];
+
+    // Property definitions list are exposed with a read-only wrapper, so no outside mutation can happen. 
+    // It holds a reference to the private list.
+    public IReadOnlyCollection<PropertyDefinition> PropertyDefinitions { get; }
     public string? PluralName { get; private set;} 
     public PageLayout DefaultPageLayout { get; private set;}
     
     /// <summary>
-    /// Define a object type configuration. 
+    /// Define a object type configuration. Having a plural name is optional.
     /// </summary>
-    /// <param name="propertyDefinitions">Pass in a list of properties this config should have</param>
-    /// <param name="defaultPageLayout"></param>
-    /// <param name="pluralName"></param>
     public ObjectTypeConfiguration(
         IReadOnlyCollection<PropertyDefinition> propertyDefinitions,
         PageLayout defaultPageLayout,
@@ -40,30 +44,74 @@ public class ObjectTypeConfiguration
         // Enforce a valid configuration upon initialization.
         ArgumentNullException.ThrowIfNull(propertyDefinitions);
 
-        var definitions = propertyDefinitions.ToArray();
-
-        // Property definitions must be unique and not have duplicate names within an object type.
-        if (definitions.Select(p => p.Id).Distinct().Count() != definitions.Length)
+        // Property definitions input must each have a unique ID.
+        if (propertyDefinitions.Select(p => p.Id).Distinct().Count() != propertyDefinitions.Count)
         {
             throw new ArgumentException(
                 "The same instance of a property definition cannot appear in a config more than once.",
                 nameof(propertyDefinitions));
         }
 
-        if (definitions.Select(p => p.Name)
+        // No duplicate names within an object type.
+        if (propertyDefinitions.Select(p => p.Name)
             .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Count() != definitions.Length)
+            .Count() != propertyDefinitions.Count)
         {
             throw new ArgumentException(
                 "Property names must be unique within an object type.",
                 nameof(propertyDefinitions));
         }
 
-        PropertyDefinitions = Array.AsReadOnly(definitions); // read-only wrapper
+        // Update properties since list changed
+        _propertyDefinitions.AddRange(propertyDefinitions);
 
+        // The wrapper has the reference to that same private list, so it will see any changes to it.
+        PropertyDefinitions = _propertyDefinitions.AsReadOnly();
 
         DefaultPageLayout = defaultPageLayout;
         PluralName = string.IsNullOrWhiteSpace(pluralName) ? null : pluralName.Trim(); // normalize string
     }
     
+    /// <summary>
+    /// Rename an existing property within this object type configuration. 
+    /// </summary>
+    internal void RenameProperty(Guid propertyId, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("A property needs a name", nameof(name));
+        
+        var property = _propertyDefinitions.SingleOrDefault(p => p.Id == propertyId);
+
+        if (property == null)
+            throw new ArgumentException("There is no matching property with that ID to replace", nameof(propertyId));
+
+        var trimmedName = name.Trim();
+
+        if (_propertyDefinitions.Any(p => p.Id != propertyId && 
+                StringComparer.OrdinalIgnoreCase.Equals(p.Name, trimmedName)))
+        {
+            throw new ArgumentException("A property already has that name", nameof(name));
+        }
+
+        property.Rename(trimmedName);
+    }
+
+    /// <summary>
+    /// Add a new property to this object type configuration.
+    /// </summary>
+    internal void AddProperty(PropertyDefinition property)
+    {
+        ArgumentNullException.ThrowIfNull(property);
+
+        if (_propertyDefinitions.Any(p => p.Id == property.Id))
+            throw new ArgumentException("This property already exists within this object type configuration",
+                nameof(property));
+
+        if (_propertyDefinitions.Any(p => StringComparer.OrdinalIgnoreCase.Equals(p.Name, property.Name)))
+            throw new ArgumentException("A property already has this name", 
+                nameof(property));
+
+        _propertyDefinitions.Add(property);
+
+    }
 }

@@ -19,7 +19,20 @@ public enum PropertyType
 public class PropertyDefinition
 {
     public Guid Id { get; init; } = Guid.NewGuid();
-    public string Name { get; private set; }
+    private string _name = "";
+    public string Name 
+    { 
+        get => _name; 
+        private set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("A property name is required.", nameof(value));
+            }
+
+            _name = value.Trim();
+        }
+    }
     public PropertyType Type { get; private set; }
     
     /// <summary>
@@ -34,13 +47,12 @@ public class PropertyDefinition
     public PropertyDefinition(PropertyType type, string name)
     {
         Type = type;
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            throw new ArgumentException("A property name is required.", nameof(name));
-        }
-
-        Name = name.Trim();
+        Name = name;
     }
 
+    internal void Rename(string name)
+    {
+        Name = name;
+    }
     
 }

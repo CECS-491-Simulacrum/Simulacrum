@@ -21,15 +21,8 @@ public class ObjectType
     public ObjectTypeConfiguration Configuration { get; private set; }
 
     /// <summary>
-    /// Create an object type with a name and configuration.
+    /// Create an object type with a non-blank name and configuration.
     /// </summary>
-    /// <param name="name">Enter a nonblank name.</param>
-    /// <param name="configuration">
-    /// Pass in a object type configuration for this object type to contain.
-    /// </param>
-    /// <exception cref="ArgumentException">
-    /// The name should not be null or contain just whitespace.
-    /// </exception>
     public ObjectType(string name, ObjectTypeConfiguration configuration)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -39,6 +32,16 @@ public class ObjectType
 
         Name = name.Trim();
         Configuration = configuration;
+    }
+
+    public void RenameProperty(Guid propertyId, string name)
+    {
+        Configuration.RenameProperty(propertyId, name);
+    }
+
+    public void AddProperty(PropertyDefinition property)
+    {
+        Configuration.AddProperty(property);
     }
 
     

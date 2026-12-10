@@ -6,6 +6,7 @@ import { Character } from './pages/Character'
 import { ObjectPage } from './pages/ObjectPage'
 import type { SelectedObject } from './types/SelectedObject'
 import { CreateObject } from './pages/CreateObject'
+import { ObjectDataview } from './pages/ObjectDataview'
 import './App.css'
 
 
@@ -18,6 +19,7 @@ function App() {
   
   const [currentPage, setCurrentPage] = useState("Dashboard")
   const [selectedObject,setSelectedObject] = useState<SelectedObject | null>(null)
+  const [tempObject,setTempObject] = useState<SelectedObject[]> ([])
 
   const switchPage = () =>{
     switch (currentPage){
@@ -31,7 +33,10 @@ function App() {
         return (<ObjectPage selectedObject={selectedObject} setCurrentPage={setCurrentPage} />)
 
       case "CreateObject":
-        return (<CreateObject />)
+        return (<CreateObject selectedObject={selectedObject}/>)
+
+      case "ObjectDataview":
+        return (<ObjectDataview setCurrentPage={setCurrentPage} setSelectedObject={setSelectedObject} tempObject={tempObject} setTempObject={setTempObject}/>)
 
       default:
         return <h1>Page not found</h1>

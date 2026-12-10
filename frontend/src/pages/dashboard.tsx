@@ -40,6 +40,9 @@ export const Dashboard = ({setCurrentPage, selectedObject, setSelectedObject}:{s
                 {objects.slice(2,4).map((object) => <ObjectCard key={object.name} name={object.name} type={object.type} description={object.description} onSelect={handleObjectSelect}/>)}
             </section>
             </div>
+            <button onClick={() => setCurrentPage("ObjectDataview")}>
+                Open Dataview
+            </button>
             
         </div>
     )

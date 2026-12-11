@@ -1,13 +1,13 @@
 import "./TopBarStyle.css"
-import { useState } from "react"
 
-export const TopBar = () =>{
+
+export const TopBar = ({currentPage, setCurrentPage}:{currentPage:string, setCurrentPage:(page: string) => void} ) =>  {
 
     
 
     return (
         <nav className="TopBar">
-            <button > Simmulacrum </button>
+
             <button onClick={() => setCurrentPage("Dashboard")}> Dashboard </button>
             <button onClick={() => setCurrentPage("Character")}> Character </button>
 

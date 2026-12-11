@@ -1,0 +1,43 @@
+/* #303642 */
+
+.createObjectForm{
+    background-color: #f4f3ef;
+    border: 1px solid;
+    padding: 20px;
+}
+
+.formField{
+    margin-bottom: 10px;
+    font-weight: bold;
+    
+
+}
+
+.formField label{
+    display: block;
+}
+
+.formField input, .formField select, .formField textarea{
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #f4f3ef;
+    border: 1px solid;
+}
+
+.formButtons{
+    display: flex;
+    gap: 10px;
+    
+}
+.formButtons button{
+    background-color: #d2be9b;
+    border: 2px solid black;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+.formButton:hover{
+    background-color: #e8d9be
+}

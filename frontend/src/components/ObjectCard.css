@@ -1,0 +1,29 @@
+.objectCard {
+    background-color: ivory;
+    
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 70px;
+    box-sizing: border-box;
+    border-style: groove;
+    border-color: black;
+    transition: background-color 0.3s ease, transform 0.2s ease-out;
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+.objectCard:hover {
+    background-color: #d6d6ae;
+    cursor: pointer;
+}
+
+.objectCard h3 {
+    margin: 0 0 5px 0;
+}
+
+.objectCard p {
+    margin: 0;
+}

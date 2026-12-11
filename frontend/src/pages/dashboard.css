@@ -1,0 +1,33 @@
+.dashboardSections{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+}
+
+.dashboardSections section{
+    background-color: beige;
+    padding: 20px;
+    border-style: inset;
+    min-height: 200px;
+    
+}
+
+.dashboardHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboardHeader button{
+    background-color: #d2be9b;
+    border: 2px solid black;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    
+    border-radius: 8px;
+    padding: 6px 8px;
+    
+}
+.dashboardHeader button:hover{
+    background-color: #e8d9be
+}

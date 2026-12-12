@@ -83,4 +83,18 @@ public class KnowledgeObject
         _propertyValues[propertyId] = propertyValue;
     }
 
+    /// <summary>
+    /// Set an object's title, stored in its "Title" property.
+    /// </summary>
+    public void SetTitle(string title)
+    {
+        var titleProperty = Type.Configuration.PropertyDefinitions
+            .SingleOrDefault(p => p.IsSystem && p.Name == "Title");
+
+        if (titleProperty == null) // can't be null
+            throw new ArgumentException("This object has no title property.", nameof(title));
+
+        SetPropertyValue(titleProperty.Id, new TextValue(title));
+    }
+
 }

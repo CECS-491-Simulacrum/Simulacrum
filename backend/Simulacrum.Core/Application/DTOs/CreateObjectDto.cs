@@ -6,4 +6,8 @@ namespace Simulacrum.Application.DTOs;
 public class CreateObjectDto
 {
     public Guid ObjectTypeId { get; set; }
+    
+    // Optional
+    public string? Title { get; set; }
+    public string? TextContent { get; set; }
 }

@@ -15,10 +15,10 @@ public class KnowledgeObject
 
     // Property values are stored per-object, so an instance should manage their own values. 
     // Property<PropertyDefinition.Id, PropertyValue>
-    private readonly Dictionary<Guid, PropertyValue> _propertyValues = new();
+    private Dictionary<Guid, PropertyValue> _propertyValues = new();
 
     // read-only wrapper around existing dictionary for outside code to read entries
-    public IReadOnlyDictionary<Guid, PropertyValue> PropertyValues { get; }
+    public IReadOnlyDictionary<Guid, PropertyValue> PropertyValues => _propertyValues.AsReadOnly();
 
     // Store dynamic JSON content, consider using different type (JsonNodes?)
     private string? _textContent; 
@@ -33,7 +33,9 @@ public class KnowledgeObject
         }
 
     }
-    
+
+    private KnowledgeObject() { }           // EF needs this private constructor to build private properties in the database
+
     public KnowledgeObject(ObjectType type)
     {
         if (type is null)
@@ -47,7 +49,7 @@ public class KnowledgeObject
         ObjectTypeId = type.Id;
         WorkspaceId = type.WorkspaceId;
 
-        PropertyValues = new ReadOnlyDictionary<Guid, PropertyValue>(_propertyValues);
+        //PropertyValues = new ReadOnlyDictionary<Guid, PropertyValue>(_propertyValues);
     }
 
     /// <summary>

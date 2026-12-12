@@ -11,6 +11,8 @@ public class ObjectType
     public Guid WorkspaceId { get; private set; }
     public string Name { get; private set; }
     public ObjectTypeConfiguration Configuration { get; private set; }
+    
+    private ObjectType() { }        // EF needs this private constructor to build private properties in the database
 
     /// <summary>
     /// Create an object type with a non-blank name and configuration.

@@ -6,7 +6,7 @@ using Simulacrum.Domain.Entities;
 namespace Simulacrum.Api.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("objects")]
 public class ObjectController : ControllerBase
 {
     private readonly ObjectService _service;
@@ -14,14 +14,6 @@ public class ObjectController : ControllerBase
     public ObjectController(ObjectService service) => _service = service;
     
     // GET
-    [HttpGet]
-    public async Task<IActionResult> GetObjects()                   // return all objects
-    {
-        var objects = await _service.RetrieveObjectsAsync();
-
-        return Ok(objects);
-    }
-
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetObjectById(Guid id)         // returning specific object with id
     {
@@ -32,21 +24,19 @@ public class ObjectController : ControllerBase
         return Ok(knowledgeObject);
     }
 
-    [HttpGet("{name}")]
-    public async Task<IActionResult> GetObjectByName(string name)   // returning specific object with name
+    [HttpGet("/object-types/{objectTypeId}/objects")]
+    public async Task<ActionResult<List<ObjectDto>>> GetObjectsByObjectType(Guid objectTypeId)
     {
-        var knowledgeObject = await _service.RetrieveObjectByNameAsync(name);
-        
-        if (knowledgeObject is null) return NotFound();
-        
-        return Ok(knowledgeObject);
+        var knowledgeObjects = await _service.RetrieveObjectsByObjectTypeAsync(objectTypeId);
+
+        return Ok(knowledgeObjects);
     }
     
     // POST
     [HttpPost]
     public async Task<ActionResult<ObjectDto>> PostObject(CreateObjectDto request)
     {
-        KnowledgeObject created = await _service.CreateObjectAsync(request);
+        var created = await _service.CreateObjectAsync(request);
 
         // map created KnowledgeObject into a ObjectDto to return data in `ObjectDto` format
         ObjectDto response = new ObjectDto
@@ -62,25 +52,28 @@ public class ObjectController : ControllerBase
     }
     
     // UPDATE
-    [HttpPut("{id:guid}")]
-    public async Task<IActionResult> PutObject(Guid id, string? name, string? message)
+    [HttpPatch("{id:guid}")]
+    public async Task<ActionResult<ObjectDto>> PatchObject(Guid id, UpdateObjectDto request)
     {
-        var knowledgeObject = await _service.UpdateObjectAsync(id, name, message);
-        
-        if (knowledgeObject is null) return NotFound();
-        
-        return Ok(knowledgeObject);
+        try
+        {
+            var toUpdate = await _service.UpdateObjectAsync(id, request);
+            if (toUpdate is null) return NotFound();
+            return Ok(toUpdate);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
 
     // DELETE
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> DeleteObject(Guid id)
     {
-        var objectDeletion = await _service.DeleteObjectAsync(id);
-        
-        if (objectDeletion == -1) return NotFound();
-        if (objectDeletion > 0) return Ok();
-        return NoContent();
+        var canDelete = await _service.DeleteObjectAsync(id);
+
+        return canDelete ? NoContent() : NotFound();
     }
     
     

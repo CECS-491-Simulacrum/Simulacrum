@@ -10,72 +10,112 @@ public class ObjectService
     private readonly IApplicationDbContext _dbcontext;
 
     public ObjectService(IApplicationDbContext dbcontext) => _dbcontext = dbcontext;
+    
+    // CREATE
 
     // create knowledgeobject from input dto, save it, and return the saved entity
-    public async Task<KnowledgeObject> CreateObjectAsync(CreateObjectDto request)
+    public async Task<ObjectDto?> CreateObjectAsync(CreateObjectDto request)
     {
-        var knowledgeObject = new KnowledgeObject
-        {
-            Name = request.Name,
-            Message = request.Message,
-        };
-
-        _dbcontext.KnowledgeObjects.Add(knowledgeObject); // track for insertion
-
-        await _dbcontext.SaveChangesAsync(); // persist added changes
-
-        return knowledgeObject;
-    }
-    
-    // retrieve knowledgeObject(s) from database
-    public async Task<List<KnowledgeObject>> RetrieveObjectsAsync()         // returning list of all
-    {
-        var allObjects = await _dbcontext.KnowledgeObjects.ToListAsync();
+        if (request.ObjectTypeId == Guid.Empty) throw new ArgumentException("An object type ID is required.", nameof(request));
         
-        return allObjects;
+        var objectType = await _dbcontext.ObjectTypes
+            .SingleOrDefaultAsync(t => t.Id == request.ObjectTypeId);
+
+        if (objectType is null) return null;
+
+        var knowledgeObject = new KnowledgeObject(objectType);
+        _dbcontext.KnowledgeObjects.Add(knowledgeObject);
+
+        await _dbcontext.SaveChangesAsync();
+
+        return knowledgeObject.ToDto();
     }
     
-    public async Task<KnowledgeObject>? RetrieveObjectByIdAsync(Guid id)       // using 'id'
+    // READ
+    
+    public async Task<KnowledgeObject?> RetrieveObjectByIdAsync(Guid id)       // using 'id'
     {
         var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
 
         return knowledgeObject ?? null;
     }
 
-    public async Task<KnowledgeObject>? RetrieveObjectByNameAsync(string name)   // using 'name'
+    public async Task<List<ObjectTypeDto>?> RetrieveObjectTypesByWorkspaceAsync(Guid workspaceId)   // returning types via its workspace
     {
-        var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Name == name);
+        if (workspaceId == Guid.Empty) throw new ArgumentException("A workspace ID is required.", nameof(workspaceId));
+
+        if (!await _dbcontext.Workspaces.AnyAsync(x => x.Id == workspaceId)) return null;
         
-        return knowledgeObject ?? null;
+        var objectTypes = await _dbcontext.ObjectTypes
+            .Where(t => t.WorkspaceId == workspaceId)
+            .ToListAsync();
+        
+        return objectTypes.Select(t => t.ToDto()).ToList();
     }
     
-    // update a specific knowledgeobject (if it exists)
-    public async Task<KnowledgeObject>? UpdateObjectAsync(Guid id, string? name, string? message)
+    public async Task<List<ObjectDto>?> RetrieveObjectsByObjectTypeAsync(Guid objectTypeId)
     {
-        var knowledgeObjectToUpdate = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
+        //if (!await _dbcontext.KnowledgeObjects.AnyAsync(t => t.Id == objectTypeId)) return null;
+        
+        //return ConfigureAwaitOptions _dbcontext.KnowledgeObjects
+        //    .Where(o => o.ObjectTypeId == objectTypeId)
+        //    .Select(o => new ObjectDto
+        //    {
+        //        Id = o.Id,
+        //        WorskspaceId = o.WorkspaceId,
+        //        ObjectTypeId = o.ObjectTypeId,
+        //        TextContent = o.TextContent
+        //   })
+        //    .ToListAsync();
+
+        if (objectTypeId == Guid.Empty)
+            throw new ArgumentException("An object type ID is required.", nameof(objectTypeId));
+
+        if (!await _dbcontext.ObjectTypes.AnyAsync(t => t.Id == objectTypeId)) return null;
+
+        var objects = await _dbcontext.KnowledgeObjects
+            .Where(o => o.ObjectTypeId == objectTypeId)
+            .ToListAsync<KnowledgeObject>();
+
+        return objects.Select(o => o.ToDto()).ToList();
+    }
+    
+    // UPDATE
+    
+    // update a specific knowledgeobject (if it exists)
+    public async Task<ObjectDto?>? UpdateObjectAsync(Guid id, UpdateObjectDto request)
+    {
+        var knowledgeObjectToUpdate = await _dbcontext.KnowledgeObjects
+            .Include(x => x.Type)
+            .SingleOrDefaultAsync(x => x.Id == id);
         
         // Ensuring the object exists in the database
         if (knowledgeObjectToUpdate is null) return null;
         
-        // if not null, update the object's information with the input value
-        if (name is not null && name != knowledgeObjectToUpdate.Name) knowledgeObjectToUpdate.Name = name;
-        if (message is not null && message != knowledgeObjectToUpdate.Message) knowledgeObjectToUpdate.Message = message;
+        // if not null, need to update the content
+        knowledgeObjectToUpdate.TextContent = request.TextContent;
+        
+        foreach (var property in request.Properties ?? [])
+            knowledgeObjectToUpdate.SetPropertyValue(property.PropertyId, property.ToDomain());
         
         await _dbcontext.SaveChangesAsync();
-        return knowledgeObjectToUpdate;
+        return knowledgeObjectToUpdate.ToDto();
     }
     
+    // DELETE
+    
     // delete a specific knowledgeobject based on its id (if it exists)
-    public async Task<int> DeleteObjectAsync(Guid id)
+    public async Task<bool> DeleteObjectAsync(Guid id)
     {
         var knowledgeObjectToDelete = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
         
         // Ensuring it exists before attempting to delete
-        if (knowledgeObjectToDelete is null) return -1;
+        if (knowledgeObjectToDelete is null) return false;
         
         // it exists, therefore we can safely remove it
         _dbcontext.KnowledgeObjects.Remove(knowledgeObjectToDelete);
         
-        return await _dbcontext.SaveChangesAsync();
+        await _dbcontext.SaveChangesAsync();
+        return true;
     }
 }

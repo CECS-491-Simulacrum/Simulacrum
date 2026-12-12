@@ -10,6 +10,7 @@ public class KnowledgeObject
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public Guid WorkspaceId { get; private set; }
+    public Guid ObjectTypeId { get; private set; }
     public ObjectType Type {get; private set; }
 
     // Property values are stored per-object, so an instance should manage their own values. 
@@ -43,6 +44,7 @@ public class KnowledgeObject
         }
         
         Type = type;
+        ObjectTypeId = type.Id;
         WorkspaceId = type.WorkspaceId;
 
         PropertyValues = new ReadOnlyDictionary<Guid, PropertyValue>(_propertyValues);

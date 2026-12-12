@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Authorization;
 using Simulacrum.Api.Extensions;
 using Simulacrum.Application.DTOs.Auth;
 using Simulacrum.Application.Exceptions;

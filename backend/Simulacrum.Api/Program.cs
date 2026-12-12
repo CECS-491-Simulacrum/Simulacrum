@@ -13,10 +13,11 @@
  * https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/
  */
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.OpenApi;
+
 using Simulacrum.Application;
 using Simulacrum.Infrastructure;
-using Supabase.Core.Http;
-using Supabase.Extensions.DependencyInjection;
 
 DotNetEnv.Env.Load(); // Loading variables from .env
 
@@ -24,21 +25,45 @@ DotNetEnv.Env.Load(); // Loading variables from .env
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
-builder.Services.AddSupabase(
-    supabaseUrl: builder.Configuration["SUPABASE_URL"]!,
-    supabaseKey: builder.Configuration["SUPABASE_KEY"]!,
-    configureOptions: options =>
+builder.Services.AddOpenApi(options =>
+{
+    // DEBUG: Adds an "Authorize" button to the Swagger UI 
+    options.AddDocumentTransformer((document, context, cancellationToken) =>
     {
-        options.AutoConnectRealtime = true;
-        options.PostgrestRetry = new RetryOptions { MaxRetries = 3 };
+        // Checks if each component exists, and creates them if not
+        document.Components ??= new OpenApiComponents();
+        document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+        document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+        {
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT"
+        };
+        document.Security ??= [];
+        document.Security.Add(new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+        });
+        return Task.CompletedTask;
     });
+});
 
-var connectionString = builder.Configuration.GetConnectionString("SimulacrumDatabase")
-    ?? throw new InvalidOperationException("Connection string 'SimulacrumDatabase' not found.");
+// Validate Supabase access tokens on [Authorize] endpoints.
+// Supabase publishes its public signing keys, so no secret is needed.
+var supabaseUrl = builder.Configuration["SUPABASE_URL"] ?? throw new InvalidOperationException("SUPABASE_URL not found.");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    // Downloads {Authority}/.well-known/openid-configuration -> issuer + public keys
+    options.Authority = $"{supabaseUrl}/auth/v1";
+    options.TokenValidationParameters.ValidAudience = "authenticated"; // Supabase's audience for logged-in users
+    options.MapInboundClaims = false; // Keep Supabase's claim names 
+    options.SaveToken = true;
+});
+builder.Services.AddAuthorization();
 
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
@@ -54,7 +79,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseAuthorization();
+app.UseAuthentication(); // Checks identity from token
+app.UseAuthorization(); // Checks if the identified user has correct permissions (enforces [Authorize])
 app.MapControllers();
 
 // 3. Start the server and listen for incoming HTTP requests.

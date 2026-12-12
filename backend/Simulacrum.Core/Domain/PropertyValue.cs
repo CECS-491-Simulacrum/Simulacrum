@@ -1,5 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace Simulacrum.Domain.Entities;
 
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
+[JsonDerivedType(typeof(TextValue), "text")]
+[JsonDerivedType(typeof(FileValue), "file")]
 public abstract record PropertyValue;
 
 // There is an implicit constructor and a property being made

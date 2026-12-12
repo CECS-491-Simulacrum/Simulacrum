@@ -13,6 +13,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "People"),
             new PropertyDefinition(PropertyType.Text, "Status"),
             new PropertyDefinition(PropertyType.Text, "Authority")
@@ -28,6 +29,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "Category"),
             new PropertyDefinition(PropertyType.Text, "Signficance"),
             new PropertyDefinition(PropertyType.Text, "Origin")
@@ -43,6 +45,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "Classification"),
             new PropertyDefinition(PropertyType.Text, "Loot"),
             new PropertyDefinition(PropertyType.Text, "Behavior")
@@ -58,6 +61,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "Domain"),
             new PropertyDefinition(PropertyType.Text, "Relations"),
             new PropertyDefinition(PropertyType.Text, "Timeline")
@@ -73,6 +77,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "Role"),
             new PropertyDefinition(PropertyType.Text, "Goals"),
             new PropertyDefinition(PropertyType.Text, "Leadership"),
@@ -89,6 +94,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "Region"),
             new PropertyDefinition(PropertyType.Text, "Values"),
             new PropertyDefinition(PropertyType.Text, "Daily Life"),
@@ -105,6 +111,7 @@ public static class ObjectTypeFactory
     {
         var properties = new List<PropertyDefinition>
         {
+            PropertyDefinitionFactory.CreateTitleProperty(),
             new PropertyDefinition(PropertyType.Text, "Domain"),
             new PropertyDefinition(PropertyType.Text, "Table Rules"),
             new PropertyDefinition(PropertyType.Text, "Limits"),

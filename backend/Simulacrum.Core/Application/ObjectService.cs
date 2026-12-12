@@ -24,6 +24,12 @@ public class ObjectService
         if (objectType is null) return null;
 
         var knowledgeObject = new KnowledgeObject(objectType);
+
+        if (!string.IsNullOrWhiteSpace(request.Title))
+            knowledgeObject.SetTitle(request.Title.Trim());
+
+        knowledgeObject.TextContent = request.TextContent;
+        
         _dbcontext.KnowledgeObjects.Add(knowledgeObject);
 
         await _dbcontext.SaveChangesAsync();
@@ -32,7 +38,6 @@ public class ObjectService
     }
     
     // READ
-    
     public async Task<KnowledgeObject?> RetrieveObjectByIdAsync(Guid id)       // using 'id'
     {
         var knowledgeObject = await _dbcontext.KnowledgeObjects.SingleOrDefaultAsync(x => x.Id == id);
@@ -53,21 +58,8 @@ public class ObjectService
         return objectTypes.Select(t => t.ToDto()).ToList();
     }
     
-    public async Task<List<ObjectDto>?> RetrieveObjectsByObjectTypeAsync(Guid objectTypeId)
+    public async Task<List<ObjectDto>?> RetrieveObjectsByObjectTypeAsync(Guid objectTypeId)         // returning list of objects based on type
     {
-        //if (!await _dbcontext.KnowledgeObjects.AnyAsync(t => t.Id == objectTypeId)) return null;
-        
-        //return ConfigureAwaitOptions _dbcontext.KnowledgeObjects
-        //    .Where(o => o.ObjectTypeId == objectTypeId)
-        //    .Select(o => new ObjectDto
-        //    {
-        //        Id = o.Id,
-        //        WorskspaceId = o.WorkspaceId,
-        //        ObjectTypeId = o.ObjectTypeId,
-        //        TextContent = o.TextContent
-        //   })
-        //    .ToListAsync();
-
         if (objectTypeId == Guid.Empty)
             throw new ArgumentException("An object type ID is required.", nameof(objectTypeId));
 
@@ -81,8 +73,6 @@ public class ObjectService
     }
     
     // UPDATE
-    
-    // update a specific knowledgeobject (if it exists)
     public async Task<ObjectDto?>? UpdateObjectAsync(Guid id, UpdateObjectDto request)
     {
         var knowledgeObjectToUpdate = await _dbcontext.KnowledgeObjects

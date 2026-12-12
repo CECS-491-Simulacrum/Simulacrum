@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Mvc;
 using Simulacrum.Application.DTOs;
 using Simulacrum.Application.Services;
@@ -24,31 +25,54 @@ public class ObjectController : ControllerBase
         return Ok(knowledgeObject);
     }
 
-    [HttpGet("/object-types/{objectTypeId}/objects")]
-    public async Task<ActionResult<List<ObjectDto>>> GetObjectsByObjectType(Guid objectTypeId)
+    [HttpGet("/object-types/{objectTypeId:guid}/objects")]       
+    public async Task<ActionResult<List<ObjectDto>>> GetObjectsByObjectType(Guid objectTypeId)              // returning objects of specified type
     {
-        var knowledgeObjects = await _service.RetrieveObjectsByObjectTypeAsync(objectTypeId);
+        try
+        {
+            var knowledgeObjects = await _service.RetrieveObjectsByObjectTypeAsync(objectTypeId);
+            if (knowledgeObjects is null) return NotFound();
 
-        return Ok(knowledgeObjects);
+            return Ok(knowledgeObjects);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        
+    }
+
+    [HttpGet("/workspaces/{workspaceId:guid}/object-types")]
+    public async Task<ActionResult<List<ObjectTypeDto>>> GetObjectTypesByWorkspaceId(Guid workspaceId)      // returning object types from a specified workspace
+    {
+        try
+        {
+            var objectTypes = await _service.RetrieveObjectTypesByWorkspaceAsync(workspaceId);
+            if (objectTypes is null) return NotFound();
+
+            return Ok(objectTypes);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
+        }
     }
     
     // POST
     [HttpPost]
-    public async Task<ActionResult<ObjectDto>> PostObject(CreateObjectDto request)
+    public async Task<ActionResult<ObjectDto>> PostObject(CreateObjectDto request)      // creating an object via a specified object type
     {
-        var created = await _service.CreateObjectAsync(request);
+        try
+        { 
+            var created = await _service.CreateObjectAsync(request);
+            if (created is null) return NotFound();
 
-        // map created KnowledgeObject into a ObjectDto to return data in `ObjectDto` format
-        ObjectDto response = new ObjectDto
+            return CreatedAtAction(nameof(GetObjectById), new { id = created.Id }, created);
+        }
+        catch (ArgumentException ex)
         {
-            Id = created.Id,
-            CreatedAt = created.CreatedAt,
-            Name = created.Name,
-            Message = created.Message
-        };
-
-        return Ok(response);
-        
+            return BadRequest(ex.Message);
+        }
     }
     
     // UPDATE

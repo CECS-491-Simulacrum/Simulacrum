@@ -24,7 +24,7 @@ function App() {
   const switchPage = () =>{
     switch (currentPage){
       case "Dashboard":
-        return (<Dashboard setCurrentPage={setCurrentPage} setSelectedObject={setSelectedObject} selectedObject={selectedObject}/>)
+        return (<Dashboard setCurrentPage={setCurrentPage} setSelectedObject={setSelectedObject} />)
       
       case "Character":
         return (<Character/>)
@@ -33,7 +33,7 @@ function App() {
         return (<ObjectPage selectedObject={selectedObject} setCurrentPage={setCurrentPage} />)
 
       case "CreateObject":
-        return (<CreateObject selectedObject={selectedObject}/>)
+        return (<CreateObject selectedObject={selectedObject} setTempObject={setTempObject} setCurrentPage={setCurrentPage}/>)
 
       case "ObjectDataview":
         return (<ObjectDataview setCurrentPage={setCurrentPage} setSelectedObject={setSelectedObject} tempObject={tempObject} setTempObject={setTempObject}/>)

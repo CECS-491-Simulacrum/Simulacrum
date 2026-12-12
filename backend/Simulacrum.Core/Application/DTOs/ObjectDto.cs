@@ -1,4 +1,4 @@
-namespace Simulacrum.Application.DTOs;
+namespace Simulacrum.Core.Application.DTOs;
 
 // backend output, ObjectController maps a created KnowledgeObject into a response of this data type
 public class ObjectDto

@@ -1,4 +1,4 @@
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 public enum PropertyType
 {

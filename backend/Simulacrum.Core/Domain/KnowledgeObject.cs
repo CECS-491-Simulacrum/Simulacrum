@@ -1,7 +1,4 @@
-﻿using Simulacrum.Domain.Common;
-using System.Collections.ObjectModel;
-
-namespace Simulacrum.Domain.Entities;
+﻿namespace Simulacrum.Core.Domain;
 
 /// <summary>
 /// KnowledgeObject references the Workspace it's in from the ObjectType it belongs to. 

@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Simulacrum.Application.Services;
-using Simulacrum.Domain.Entities;
+using Simulacrum.Core.Domain;
 using Supabase;
 
 namespace Simulacrum.Api.Controllers;

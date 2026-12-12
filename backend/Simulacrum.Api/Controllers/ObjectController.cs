@@ -1,8 +1,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Mvc;
-using Simulacrum.Application.DTOs;
-using Simulacrum.Application.Services;
-using Simulacrum.Domain.Entities;
+using Simulacrum.Core.Application;
+using Simulacrum.Core.Application.DTOs;
 
 namespace Simulacrum.Api.Controllers;
 

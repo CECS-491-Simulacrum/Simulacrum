@@ -1,7 +1,7 @@
-using Simulacrum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Simulacrum.Core.Domain;
 
-namespace Simulacrum.Application.Interfaces;
+namespace Simulacrum.Core.Application;
 
 public interface IApplicationDbContext
 {

@@ -1,4 +1,4 @@
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 /// <summary>
 /// An Object Type is an aggregate root. Meaning it is responsible for controlling

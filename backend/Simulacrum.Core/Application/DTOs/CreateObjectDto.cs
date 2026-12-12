@@ -1,6 +1,4 @@
-using Simulacrum.Domain.Entities;
-
-namespace Simulacrum.Application.DTOs;
+namespace Simulacrum.Core.Application.DTOs;
 
 // API input, this dto is used by ObjectService to create a KnowledgeObject
 public class CreateObjectDto

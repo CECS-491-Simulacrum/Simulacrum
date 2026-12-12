@@ -1,4 +1,4 @@
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 /// <summary>
 /// Logical container for application. KnowledgeObject and ObjectType hold a reference

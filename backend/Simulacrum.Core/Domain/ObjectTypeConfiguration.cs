@@ -1,7 +1,4 @@
-using System.Security.Cryptography.X509Certificates;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 public enum PageLayout
 {

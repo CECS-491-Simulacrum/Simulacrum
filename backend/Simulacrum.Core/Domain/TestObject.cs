@@ -1,7 +1,7 @@
 using Supabase.Postgrest.Attributes;
 using Supabase.Postgrest.Models;
 
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 // Creating a simple example object to send to the DB
 [Table("TestObjects")]

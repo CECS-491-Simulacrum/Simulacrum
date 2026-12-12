@@ -1,6 +1,6 @@
-using Simulacrum.Domain.Entities;
+using Simulacrum.Core.Domain;
 
-namespace Simulacrum.Application.DTOs;
+namespace Simulacrum.Core.Application.DTOs;
 
 public class ObjectTypeDto
 {

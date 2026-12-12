@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Simulacrum.Application.Interfaces;
-using Simulacrum.Application.DTOs;
-using Simulacrum.Domain.Entities;
+using Simulacrum.Core.Application.DTOs;
+using Simulacrum.Core.Domain;
 
-namespace Simulacrum.Application.Services;
+namespace Simulacrum.Core.Application;
 
 public class ObjectService
 {

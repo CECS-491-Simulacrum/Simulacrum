@@ -13,13 +13,13 @@
  * https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/
  */
 
-using Simulacrum.Application;
 using Simulacrum.Infrastructure;
 using Supabase.Core.Http;
 using Supabase.Extensions.DependencyInjection;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Text.Json.Nodes;
-using Simulacrum.Application.DTOs;
+using Simulacrum.Core.Application;
+using Simulacrum.Core.Application.DTOs;
 
 DotNetEnv.Env.Load(); // Loading variables from .env
 

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "kind")]
 [JsonDerivedType(typeof(TextValue), "text")]

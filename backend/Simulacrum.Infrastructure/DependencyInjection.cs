@@ -1,9 +1,8 @@
-using Simulacrum.Application.Interfaces;
-using Simulacrum.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Simulacrum.Infrastructure.Persistence;
 using Microsoft.Extensions.Options;
+using Simulacrum.Core.Application;
 
 namespace Simulacrum.Infrastructure;
 

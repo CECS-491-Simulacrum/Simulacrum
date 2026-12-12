@@ -1,4 +1,4 @@
-namespace Simulacrum.Domain.Common;
+namespace Simulacrum.Core.Domain;
 
 // WIP, no implementations yet
 public interface IWorkspaceObject

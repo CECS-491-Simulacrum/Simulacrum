@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using Simulacrum.Application.Services;
 
-namespace Simulacrum.Application;
+namespace Simulacrum.Core.Application;
 
 public static class DependencyInjection
 {

@@ -1,4 +1,4 @@
-namespace Simulacrum.Application.DTOs;
+namespace Simulacrum.Core.Application.DTOs;
 
 // DTO to help with PATCH
 public class UpdateObjectDto

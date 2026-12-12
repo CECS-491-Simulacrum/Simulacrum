@@ -1,4 +1,4 @@
-namespace Simulacrum.Domain.Entities;
+namespace Simulacrum.Core.Domain;
 
 /**
  * Make pre-defined Object Types here. Some will be inside

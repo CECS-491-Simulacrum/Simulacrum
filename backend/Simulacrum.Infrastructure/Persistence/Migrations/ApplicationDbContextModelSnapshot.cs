@@ -17,7 +17,7 @@ namespace Simulacrum.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -28,18 +28,133 @@ namespace Simulacrum.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<Guid>("ObjectTypeId")
+                        .HasColumnType("uuid");
 
-                    b.Property<string>("Message")
+                    b.Property<string>("TextContent")
                         .HasColumnType("text");
 
-                    b.Property<string>("Name")
-                        .HasColumnType("text");
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("_propertyValues")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("PropertyValues");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ObjectTypeId");
+
+                    b.HasIndex("WorkspaceId");
+
                     b.ToTable("KnowledgeObjects");
+                });
+
+            modelBuilder.Entity("Simulacrum.Domain.Entities.ObjectType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("WorkspaceId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkspaceId");
+
+                    b.ToTable("ObjectTypes");
+                });
+
+            modelBuilder.Entity("Simulacrum.Domain.Entities.Workspace", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Workspaces");
+                });
+
+            modelBuilder.Entity("Simulacrum.Domain.Entities.KnowledgeObject", b =>
+                {
+                    b.HasOne("Simulacrum.Domain.Entities.ObjectType", "Type")
+                        .WithMany()
+                        .HasForeignKey("ObjectTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Simulacrum.Domain.Entities.Workspace", null)
+                        .WithMany()
+                        .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Type");
+                });
+
+            modelBuilder.Entity("Simulacrum.Domain.Entities.ObjectType", b =>
+                {
+                    b.HasOne("Simulacrum.Domain.Entities.Workspace", null)
+                        .WithMany()
+                        .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("Simulacrum.Domain.Entities.ObjectTypeConfiguration", "Configuration", b1 =>
+                        {
+                            b1.Property<Guid>("ObjectTypeId");
+
+                            b1.Property<int>("DefaultPageLayout");
+
+                            b1.Property<string>("PluralName");
+
+                            b1.HasKey("ObjectTypeId");
+
+                            b1.ToTable("ObjectTypes");
+
+                            b1
+                                .ToJson("Configuration")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ObjectTypeId");
+
+                            b1.OwnsMany("Simulacrum.Domain.Entities.PropertyDefinition", "PropertyDefinitions", b2 =>
+                                {
+                                    b2.Property<Guid>("ObjectTypeConfigurationObjectTypeId");
+
+                                    b2.Property<int>("__synthesizedOrdinal")
+                                        .ValueGeneratedOnAdd();
+
+                                    b2.Property<Guid>("Id");
+
+                                    b2.Property<string>("Name")
+                                        .IsRequired();
+
+                                    b2.Property<int>("Role");
+
+                                    b2.Property<int>("Type");
+
+                                    b2.HasKey("ObjectTypeConfigurationObjectTypeId", "__synthesizedOrdinal");
+
+                                    b2.ToTable("ObjectTypes");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("ObjectTypeConfigurationObjectTypeId");
+                                });
+
+                            b1.Navigation("PropertyDefinitions");
+                        });
+
+                    b.Navigation("Configuration")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

@@ -1,4 +1,4 @@
-using Simulacrum.Domain.Entities;
+using Simulacrum.Core.Domain;
 
 namespace Simulacrum.UnitTests;
 

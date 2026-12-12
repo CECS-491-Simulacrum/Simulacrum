@@ -20,7 +20,7 @@ public enum PropertyRole
 public class PropertyDefinition
 {
     public Guid Id { get; init; } = Guid.NewGuid();
-    public PropertyRole Role { get; }
+    public PropertyRole Role { get; private set; }
     public bool IsSystem => Role != PropertyRole.Custom;
     public bool CanDelete => !IsSystem;
     public bool CanRename => !IsSystem;
@@ -39,6 +39,8 @@ public class PropertyDefinition
         }
     }
     public PropertyType Type { get; private set; }
+    
+    private PropertyDefinition() { }            // EF needs this private constructor to create the property definition when loading into the database
     
     /// <summary>
     /// Define a specific property. A property needs a type, which 

@@ -30,9 +30,11 @@ public class ObjectTypeConfiguration
 
     // Property definitions list are exposed with a read-only wrapper, so no outside mutation can happen. 
     // It holds a reference to the private list.
-    public IReadOnlyCollection<PropertyDefinition> PropertyDefinitions { get; }
+    public IReadOnlyCollection<PropertyDefinition> PropertyDefinitions => _propertyDefinitions.AsReadOnly();
     public string? PluralName { get; private set;} 
     public PageLayout DefaultPageLayout { get; private set;}
+    
+    private ObjectTypeConfiguration() { }       // EF needs this private constructor to create the object type when loading into the database
     
     /// <summary>
     /// Define a object type configuration. Having a plural name is optional.
@@ -67,7 +69,7 @@ public class ObjectTypeConfiguration
         _propertyDefinitions.AddRange(propertyDefinitions);
 
         // The wrapper has the reference to that same private list, so it will see any changes to it.
-        PropertyDefinitions = _propertyDefinitions.AsReadOnly();
+        //PropertyDefinitions = _propertyDefinitions.AsReadOnly();
 
         DefaultPageLayout = defaultPageLayout;
         PluralName = string.IsNullOrWhiteSpace(pluralName) ? null : pluralName.Trim(); // normalize string

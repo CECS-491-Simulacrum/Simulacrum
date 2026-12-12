@@ -17,6 +17,9 @@ using Simulacrum.Application;
 using Simulacrum.Infrastructure;
 using Supabase.Core.Http;
 using Supabase.Extensions.DependencyInjection;
+using Swashbuckle.AspNetCore.SwaggerGen;
+using System.Text.Json.Nodes;
+using Simulacrum.Application.DTOs;
 
 DotNetEnv.Env.Load(); // Loading variables from .env
 
@@ -24,7 +27,23 @@ DotNetEnv.Env.Load(); // Loading variables from .env
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    // Modifying default Swagger request body for POST and PATCH
+    options.AddSchemaTransformer((schema, context, cancellationToken) =>
+    { 
+        if (context.JsonTypeInfo.Type == typeof(CreateObjectDto))
+        {
+            schema.Example = new JsonObject
+            {
+                ["objectTypeId"] = "paste an id from GET /workspaces/{workspaceId}/object-types"
+            };
+        }
+
+        return Task.CompletedTask;
+    });
+});
+    
 builder.Services.AddSupabase(
     supabaseUrl: builder.Configuration["SUPABASE_URL"]!,
     supabaseKey: builder.Configuration["SUPABASE_KEY"]!,

@@ -19,6 +19,9 @@ using Microsoft.OpenApi;
 using Simulacrum.Application;
 using Simulacrum.Infrastructure;
 
+using System.Text.Json.Nodes;
+using Simulacrum.Application.DTOs;
+
 DotNetEnv.Env.Load(); // Loading variables from .env
 
 // 1. Configure app settings & register services for dependency injection.
@@ -44,6 +47,20 @@ builder.Services.AddOpenApi(options =>
         {
             [new OpenApiSecuritySchemeReference("Bearer", document)] = []
         });
+        return Task.CompletedTask;
+    });
+
+    // Modifying default Swagger request body for POST and PATCH
+    options.AddSchemaTransformer((schema, context, cancellationToken) =>
+    { 
+        if (context.JsonTypeInfo.Type == typeof(CreateObjectDto))
+        {
+            schema.Example = new JsonObject
+            {
+                ["objectTypeId"] = "paste an id from GET /workspaces/{workspaceId}/object-types"
+            };
+        }
+
         return Task.CompletedTask;
     });
 });

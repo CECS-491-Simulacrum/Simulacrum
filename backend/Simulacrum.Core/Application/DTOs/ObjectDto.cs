@@ -4,7 +4,8 @@ namespace Simulacrum.Application.DTOs;
 public class ObjectDto
 {
     public Guid Id { get; set; }
-    public DateTimeOffset CreatedAt { get; set; }
-    public string? Message { get; set; }
-    public string? Name { get; set; }
+    public Guid WorkspaceId { get; set; }
+    public Guid ObjectTypeId { get; set; }
+    public string? TextContent { get; set; }
+    public List<PropertyValueDto> Properties { get; set; }
 }

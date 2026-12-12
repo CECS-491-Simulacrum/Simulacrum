@@ -27,6 +27,7 @@ public class WorkspaceService
 
             // Adding pre-defined types
             _dbcontext.ObjectTypes.AddRange(
+                ObjectTypeFactory.CreateCharacters(workspace.Id),
                 ObjectTypeFactory.CreateLocation(workspace.Id),
                 ObjectTypeFactory.CreateItem(workspace.Id),
                 ObjectTypeFactory.CreateCreatures(workspace.Id),

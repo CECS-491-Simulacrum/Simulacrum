@@ -9,6 +9,22 @@ namespace Simulacrum.Domain.Entities;
 
 public static class ObjectTypeFactory
 {
+    public static ObjectType CreateCharacters(Guid workspaceId)
+    {
+        var properties = new List<PropertyDefinition>
+        {
+            PropertyDefinitionFactory.CreateTitleProperty(),
+            new PropertyDefinition(PropertyType.Text, "Alias"),
+            new PropertyDefinition(PropertyType.Text, "Species"),
+            new PropertyDefinition(PropertyType.Text, "Relationships"),
+        };
+        
+        var characterConfiguration = new ObjectTypeConfiguration(
+            properties, PageLayout.Magazine, "Characters");
+
+        return new ObjectType(workspaceId, "Character", characterConfiguration);
+    }
+
     public static ObjectType CreateLocation(Guid workspaceId)
     {
         var properties = new List<PropertyDefinition>

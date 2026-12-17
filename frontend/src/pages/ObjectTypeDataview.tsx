@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react"
 import type { SelectedObject } from "../types/SelectedObject"
 
-export const ObjectDataview = ({setCurrentPage, setSelectedObject, tempObject,setTempObject}:{setCurrentPage:(page: string) => void, setSelectedObject:(object: SelectedObject | null) => void, tempObject: SelectedObject[],setTempObject: React.Dispatch<React.SetStateAction<SelectedObject[]>>}) => {
+export const ObjectTypeDataview = ({setCurrentPage, setSelectedObject, tempObject,setTempObject}:{setCurrentPage:(page: string) => void, setSelectedObject:(object: SelectedObject | null) => void, tempObject: SelectedObject[],setTempObject: React.Dispatch<React.SetStateAction<SelectedObject[]>>}) => {
 
     
 

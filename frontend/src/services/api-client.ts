@@ -3,6 +3,21 @@ const API_URL: string = import.meta.env?.VITE_API_URL ?? "/api";
 
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
+// The single shared object instance containing CRUD properties w/ callable functions
+export const api = {
+  get: <T>(path: string, options?: RequestOptions) =>
+    request<T>("GET", path, options),
+  post: <T>(path: string, body: unknown, options?: RequestOptions) =>
+    request<T>("POST", path, { ...options, body }),
+  put: <T>(path: string, body: unknown, options?: RequestOptions) =>
+    request<T>("PUT", path, { ...options, body }),
+  patch: <T>(path: string, body: unknown, options?: RequestOptions) =>
+    request<T>("PATCH", path, { ...options, body }),
+  delete: <T>(path: string, options?: RequestOptions) =>
+    request<T>("DELETE", path, options),
+};
+
+// Define additional HTTP settings that can be passed w/ API calls
 export interface RequestOptions {
   params?: Record<string, string | number | undefined>;
   headers?: Record<string, string>;
@@ -13,7 +28,6 @@ export class ApiError extends Error {
   status: number;
   data: unknown;
   
-
   constructor(message: string, status: number, data: unknown) {
     super(message);
     this.name = "ApiError";
@@ -22,7 +36,7 @@ export class ApiError extends Error {
   }
 }
 
-// <T> is the shape of the data you expect back
+// Generic request handler whose expected return is the API's DTO type
 async function request<T>(
   method: Method,
   path: string,
@@ -57,24 +71,10 @@ async function request<T>(
     data = text;
   }
 
-  // fetch does NOT throw on 404 or 500, so we have to
+  // On unsuccessful code status, throw error. Fetch does not do this automatically 
   if (!response.ok) {
     const message = data?.message ?? `Request failed (${response.status})`;
     throw new ApiError(message, response.status, data);
   }
   return data as T;
 }
-
-// The single shared instance: every file that imports `api` gets this object
-export const api = {
-  get: <T>(path: string, options?: RequestOptions) =>
-    request<T>("GET", path, options),
-  post: <T>(path: string, body: unknown, options?: RequestOptions) =>
-    request<T>("POST", path, { ...options, body }),
-  put: <T>(path: string, body: unknown, options?: RequestOptions) =>
-    request<T>("PUT", path, { ...options, body }),
-  patch: <T>(path: string, body: unknown, options?: RequestOptions) =>
-    request<T>("PATCH", path, { ...options, body }),
-  delete: <T>(path: string, options?: RequestOptions) =>
-    request<T>("DELETE", path, options),
-};

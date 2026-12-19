@@ -21,14 +21,17 @@ export const Dashboard = ({setCurrentPage, setSelectedObject}:{setCurrentPage:(p
 
     ]
 
-
     return(
         <div>
             <div className="dashboardHeader">
                 <h1>Dashboard</h1>
+                {/* ObjectType is null upon app initialization, object creation outside dataview should not be handled yet
                 <button onClick={() => setCurrentPage("CreateObject")}> Create Object</button>
+                */}
+
             </div>
 
+            {/* Conflicts with current logic
             <div className="dashboardSections">
             <section >
                 <h2>Pinned Objects</h2>
@@ -40,9 +43,18 @@ export const Dashboard = ({setCurrentPage, setSelectedObject}:{setCurrentPage:(p
                 {objects.slice(2,4).map((object) => <ObjectCard key={object.name} name={object.name} type={object.type} description={object.description} id={object.id} onSelect={handleObjectSelect}/>)}
             </section>
             </div>
-            <button onClick={() => setCurrentPage("ObjectDataview")}>
-                Open Dataview
-            </button>
+
+            */}
+
+            {
+                /* Navigation should now be handled on the sidebar 
+                <button onClick={() => setCurrentPage("ObjectDataview")}>
+                    Open Dataview
+                </button> 
+                */
+            }
+            
+            
             
         </div>
     )

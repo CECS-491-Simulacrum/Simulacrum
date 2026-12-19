@@ -5,21 +5,29 @@ import { Dashboard } from './pages/Dashboard'
 import { Character } from './pages/Character'
 import { ObjectPage } from './pages/ObjectPage'
 import type { SelectedObject } from './types/SelectedObject'
-import { CreateObject } from './pages/CreateObject'
+import { ObjectEditor } from './pages/ObjectEditor'
 import { ObjectTypeDataview } from './pages/ObjectTypeDataview'
-import { getCurrentWorkspace, type WorkspaceDto, type ObjectTypeDto, getObjectTypes} from './services/objectService'
+
+import { getCurrentWorkspace, getObjectTypes } from './services/objectService'
+import type { WorkspaceDto, ObjectTypeDto, ObjectDto} from './services/objectService'
+
 import './App.css'
 
 
 /* What the front page sees*/
 function App() {
   
+  // Workspace information
   const [workspace, setWorkspace] = useState<WorkspaceDto | null>(null);
   const [objectTypes, setObjectTypes] = useState<ObjectTypeDto[]>([]);
-
+  
+  // For object type dataview page
+  const [objectsByType, setObjectsByType] = useState<ObjectDto[]>([]); // contain objects of the current type
+  const [selectedObject, setSelectedObject] = useState<ObjectDto | null>(null)
+  const [selectedObjectType, setSelectedObjectType] = useState<ObjectTypeDto | null>(null);
+  
+  // navigation
   const [currentPage, setCurrentPage] = useState("Dashboard")
-  const [selectedObject,setSelectedObject] = useState<SelectedObject | null>(null)
-  const [tempObject,setTempObject] = useState<SelectedObject[]> ([])
 
   useEffect(() => {
     // Cleanup will help prevent setting workspace when component is unmounted
@@ -64,11 +72,19 @@ function App() {
       case "Object":
         return (<ObjectPage selectedObject={selectedObject} setCurrentPage={setCurrentPage} />)
 
-      case "CreateObject":
-        return (<CreateObject selectedObject={selectedObject} setTempObject={setTempObject} setCurrentPage={setCurrentPage}/>)
+      case "ObjectEditor":
+        return (<ObjectEditor selectedObject={selectedObject} 
+                  selectedObjectType={selectedObjectType} 
+                  setSelectedObject={setSelectedObject} 
+                  setObjectsByType={setObjectsByType} 
+                  setCurrentPage={setCurrentPage}/>)
 
       case "ObjectTypeDataview":
-        return (<ObjectTypeDataview setCurrentPage={setCurrentPage} setSelectedObject={setSelectedObject} tempObject={tempObject} setTempObject={setTempObject}/>)
+        return (<ObjectTypeDataview selectedObjectType={selectedObjectType} 
+                  objectsByType={objectsByType} 
+                  setObjectsByType={setObjectsByType}
+                  setCurrentPage={setCurrentPage} 
+                  setSelectedObject={setSelectedObject}/>)
 
       default:
         return <h1>Page not found</h1>
@@ -78,7 +94,7 @@ function App() {
   return (
     <>
     <div className = "parent">
-      <Sidebar objectTypes={objectTypes}/> 
+      <Sidebar setCurrentPage={setCurrentPage} setObjectsByType={setObjectsByType} objectTypes={objectTypes} setSelectedObjectType={setSelectedObjectType}/> 
       <div className='workspace'>
         <TopBar currentPage={currentPage} setCurrentPage={setCurrentPage}/>
 

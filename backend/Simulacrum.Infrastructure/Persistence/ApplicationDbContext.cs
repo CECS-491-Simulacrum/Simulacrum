@@ -18,6 +18,11 @@ namespace Simulacrum.Infrastructure.Persistence;
  */
 public class ApplicationDbContext : DbContext, IApplicationDbContext
 {
+    private static readonly JsonSerializerOptions PropertyValueJsonOptions = new()
+    {
+        AllowOutOfOrderMetadataProperties = true
+    };
+
     // receive configuration info like connection string & provider through DI
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
     public DbSet<KnowledgeObject> KnowledgeObjects => Set<KnowledgeObject>();
@@ -58,8 +63,8 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
                 .HasColumnName("PropertyValues")
                 .HasColumnType("jsonb")
                 .HasConversion(
-                    v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),     // turn into a JSON string upon saving
-                    v => JsonSerializer.Deserialize<Dictionary<Guid, PropertyValue>>(v, (JsonSerializerOptions?)null)       // turn JSON string back into a dictionary upon loading
+                    v => JsonSerializer.Serialize(v, PropertyValueJsonOptions),     // turn into a JSON string upon saving
+                    v => JsonSerializer.Deserialize<Dictionary<Guid, PropertyValue>>(v, PropertyValueJsonOptions)       // turn JSON string back into a dictionary upon loading
                                 ?? new Dictionary<Guid, PropertyValue>())
                 .Metadata.SetValueComparer(new ValueComparer<Dictionary<Guid, PropertyValue>>(
                     (a, b) =>           // checking if two dictionaries contain same entries
